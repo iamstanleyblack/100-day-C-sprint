@@ -1,7 +1,7 @@
 /*
 We do any kind of I/O operation in C through a piece of data that we get in the form of a FILE* type.
 This FILE* holds all the information needed to communicate with the I/O subsystem about which file we have open and where we are in the file etc.
-This is referred to as a stream i.e a strea of data from a file or from any source
+This is referred to as a stream i.e a stream of data from a file or from any source
 
 FILE* name          Description
 stdin       -       Standard  inpput, generally the keyboard by default
