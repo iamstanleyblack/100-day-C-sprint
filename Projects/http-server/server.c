@@ -150,7 +150,12 @@ int main()
     // while (1)
     // {
 
-    int num_bytes = recv(new_fd, received_request, max_len, 0);
+    ssize_t num_bytes = recv(new_fd, received_request, max_len - 1, 0);
+    if (num_bytes <= 0){
+        close (new_fd);
+        return 1;
+    }
+    received_request[num_bytes] = '\0';
     // printf("num_bytes = %d\n", num_bytes);
     // for (int i = 0; i < num_bytes; ++i){
     //     putchar(received_request[i]);

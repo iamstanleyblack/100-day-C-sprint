@@ -22,7 +22,7 @@ int main()
 {   
     int c;
     int mem_i = 0;
-    unsigned char *s = (char *) calloc(0x10, sizeof(char)); //calloc ensures that it is initialized with 0
+    unsigned char *s = calloc(0x10, sizeof *s); //calloc ensures that it is initialized with 0
     while((c = getchar()) != EOF)
     {   
         s[mem_i % 0x10] = c;

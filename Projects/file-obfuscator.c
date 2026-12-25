@@ -14,8 +14,12 @@ int encrypt(int c, char* key)
     int bitmask = get_bitmask(key);
     return c * bitmask;
 }
-int main(int arc, char* argv[])
-{
+int main(int argc, char* argv[])
+{   
+    if (argc < 2){
+        fprintf(stderr, "Usage: %s <file>\n", argv[0]);
+        return 1;
+    }
     int c;
     while((c = getchar()) != EOF)
         putchar(encrypt(c, argv[1]));
